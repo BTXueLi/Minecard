@@ -1,0 +1,63 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "death"
+      ],
+      "text_key": "card_ability.minecard.creeper",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "adjacent"
+              ],
+              "method": {
+                "type": "minecard:all"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:animation",
+          "value": {
+            "animation": "minecard:origin_explosion"
+          }
+        },
+        {
+          "type": "minecard:modify",
+          "value": {
+            "modifications": [
+              [
+                {
+                  "output": {
+                    "type": "minecard:health"
+                  },
+                  "operator": {
+                    "type": "minecard:constant",
+                    "value": -3
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:creeper",
+  "cost": 1,
+  "health": 3,
+  "damage": 2
+}

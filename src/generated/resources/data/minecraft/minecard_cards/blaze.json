@@ -1,0 +1,61 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "attack"
+      ],
+      "text_key": "card_ability.minecard.blaze",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "target"
+              ],
+              "method": {
+                "type": "minecard:all"
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:modify",
+          "value": {
+            "modifications": [
+              [
+                {
+                  "output": {
+                    "type": "minecard:property",
+                    "value": "minecard:burn"
+                  },
+                  "operator": {
+                    "type": "minecard:add",
+                    "value": {
+                      "left": {
+                        "type": "minecard:variable",
+                        "value": {
+                          "type": "minecard:property",
+                          "value": "minecard:burn"
+                        }
+                      },
+                      "right": {
+                        "type": "minecard:constant",
+                        "value": 3
+                      }
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:blaze",
+  "cost": 6,
+  "health": 6,
+  "damage": 5
+}

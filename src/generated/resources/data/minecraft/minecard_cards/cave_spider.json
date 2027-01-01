@@ -1,0 +1,56 @@
+{
+  "abilities": {
+    "type": "minecard:chance",
+    "value": {
+      "text_key": "card_ability.minecard.cave_spider",
+      "chance": 50,
+      "ability": {
+        "type": "minecard:chain",
+        "value": {
+          "triggers": [
+            "attack"
+          ],
+          "text_key": "",
+          "abilities": [
+            {
+              "type": "minecard:select_cards",
+              "value": {
+                "selection": {
+                  "groups": [
+                    "target"
+                  ],
+                  "method": {
+                    "type": "minecard:all"
+                  }
+                }
+              }
+            },
+            {
+              "type": "minecard:modify",
+              "value": {
+                "modifications": [
+                  [
+                    {
+                      "output": {
+                        "type": "minecard:property",
+                        "value": "minecard:poison"
+                      },
+                      "operator": {
+                        "type": "minecard:constant",
+                        "value": 1
+                      }
+                    }
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "entity": "minecraft:cave_spider",
+  "cost": 3,
+  "health": 2,
+  "damage": 2
+}

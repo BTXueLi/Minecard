@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "minecard:undead": 1
+  },
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "death"
+      ],
+      "text_key": "card_ability.minecard.zoglin",
+      "abilities": [
+        {
+          "cards": [
+            "minecard:rotten_flesh"
+          ],
+          "type": "minecard:constant_cards"
+        },
+        {
+          "placement": "your_hand",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            },
+            "visibility": "all"
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:zoglin",
+  "cost": 9,
+  "health": 6,
+  "damage": 12
+}

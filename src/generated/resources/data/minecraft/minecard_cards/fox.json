@@ -1,0 +1,36 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.fox",
+      "abilities": [
+        {
+          "cards": [
+            "minecard:sweet_berries"
+          ],
+          "type": "minecard:constant_cards"
+        },
+        {
+          "placement": "right",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:fox",
+  "cost": 4,
+  "health": 3,
+  "damage": 2
+}

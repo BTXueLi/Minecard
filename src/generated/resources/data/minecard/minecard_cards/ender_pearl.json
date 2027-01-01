@@ -1,0 +1,93 @@
+{
+  "additional_data": {
+    "item": {
+      "id": "minecraft:ender_pearl",
+      "Count": 1
+    }
+  },
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.ender_pearl",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "your_board"
+              ],
+              "method": {
+                "type": "minecard:choice",
+                "value": {
+                  "discover": false
+                }
+              },
+              "condition": {
+                "type": "minecard:not",
+                "value": {
+                  "inner": {
+                    "type": "minecard:entity",
+                    "value": {
+                      "inner": "minecraft:player"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:animation",
+          "value": {
+            "animation": "minecard:throw_ender_pearl"
+          }
+        },
+        {
+          "type": "minecard:remove_cards"
+        },
+        {
+          "type": "minecard:modify",
+          "value": {
+            "modifications": [
+              [
+                {
+                  "output": {
+                    "type": "minecard:health"
+                  },
+                  "operator": {
+                    "type": "minecard:variable",
+                    "value": {
+                      "type": "minecard:max_health"
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "placement": "your_hand",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            },
+            "visibility": "all"
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:item",
+  "cost": 0,
+  "health": 0,
+  "damage": 0
+}

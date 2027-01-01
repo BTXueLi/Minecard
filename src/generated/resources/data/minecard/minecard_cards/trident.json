@@ -1,0 +1,144 @@
+{
+  "additional_data": {
+    "item": {
+      "id": "minecraft:trident",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  },
+  "abilities": {
+    "type": "minecard:multi",
+    "value": {
+      "text_key": "card_ability.minecard.trident",
+      "abilities": [
+        {
+          "type": "minecard:chain",
+          "value": {
+            "triggers": [
+              "summon"
+            ],
+            "text_key": "",
+            "abilities": [
+              {
+                "type": "minecard:select_cards",
+                "value": {
+                  "selection": {
+                    "groups": [
+                      "enemy_board",
+                      "your_board"
+                    ],
+                    "method": {
+                      "type": "minecard:choice",
+                      "value": {
+                        "discover": false
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "minecard:animation",
+                "value": {
+                  "animation": "minecard:throw_trident"
+                }
+              },
+              {
+                "type": "minecard:modify",
+                "value": {
+                  "modifications": [
+                    [
+                      {
+                        "output": {
+                          "type": "minecard:health"
+                        },
+                        "operator": {
+                          "type": "minecard:constant",
+                          "value": -4
+                        }
+                      },
+                      {
+                        "output": {
+                          "type": "minecard:property",
+                          "value": "minecard:burn"
+                        },
+                        "operator": {
+                          "type": "minecard:add",
+                          "value": {
+                            "left": {
+                              "type": "minecard:variable",
+                              "value": {
+                                "type": "minecard:property",
+                                "value": "minecard:burn"
+                              }
+                            },
+                            "right": {
+                              "type": "minecard:constant",
+                              "value": 4
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  ]
+                }
+              },
+              {
+                "type": "minecard:history",
+                "value": {
+                  "icon": {
+                    "id": "minecraft:book",
+                    "Count": 1
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "minecard:chance",
+          "value": {
+            "text_key": "",
+            "chance": 30,
+            "ability": {
+              "type": "minecard:chain",
+              "value": {
+                "triggers": [
+                  "summon"
+                ],
+                "text_key": "",
+                "abilities": [
+                  {
+                    "cards": [
+                      "minecard:trident"
+                    ],
+                    "type": "minecard:constant_cards"
+                  },
+                  {
+                    "placement": "your_hand",
+                    "type": "minecard:place_cards"
+                  },
+                  {
+                    "type": "minecard:history",
+                    "value": {
+                      "icon": {
+                        "id": "minecraft:book",
+                        "Count": 1
+                      },
+                      "visibility": "all"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:item",
+  "cost": 0,
+  "health": 0,
+  "damage": 0
+}

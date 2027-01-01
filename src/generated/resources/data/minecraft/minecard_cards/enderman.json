@@ -1,0 +1,48 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.enderman",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "enemy_hand"
+              ],
+              "method": {
+                "type": "minecard:random",
+                "value": {
+                  "count": 1,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "placement": "your_hand",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            },
+            "visibility": "all"
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:enderman",
+  "cost": 6,
+  "health": 4,
+  "damage": 5
+}

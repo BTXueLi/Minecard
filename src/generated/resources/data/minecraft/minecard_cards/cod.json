@@ -1,0 +1,216 @@
+{
+  "abilities": {
+    "type": "minecard:chance",
+    "value": {
+      "text_key": "card_ability.minecard.cod",
+      "chance": 50,
+      "ability": {
+        "type": "minecard:chain",
+        "value": {
+          "triggers": [
+            "summon"
+          ],
+          "text_key": "",
+          "abilities": [
+            {
+              "cards": [
+                {
+                  "abilities": {
+                    "type": "minecard:chance",
+                    "value": {
+                      "text_key": "card_ability.minecard.cod",
+                      "chance": 40,
+                      "ability": {
+                        "type": "minecard:chain",
+                        "value": {
+                          "triggers": [
+                            "summon"
+                          ],
+                          "text_key": "",
+                          "abilities": [
+                            {
+                              "cards": [
+                                {
+                                  "abilities": {
+                                    "type": "minecard:chance",
+                                    "value": {
+                                      "text_key": "card_ability.minecard.cod",
+                                      "chance": 30,
+                                      "ability": {
+                                        "type": "minecard:chain",
+                                        "value": {
+                                          "triggers": [
+                                            "summon"
+                                          ],
+                                          "text_key": "",
+                                          "abilities": [
+                                            {
+                                              "cards": [
+                                                {
+                                                  "abilities": {
+                                                    "type": "minecard:chance",
+                                                    "value": {
+                                                      "text_key": "card_ability.minecard.cod",
+                                                      "chance": 20,
+                                                      "ability": {
+                                                        "type": "minecard:chain",
+                                                        "value": {
+                                                          "triggers": [
+                                                            "summon"
+                                                          ],
+                                                          "text_key": "",
+                                                          "abilities": [
+                                                            {
+                                                              "cards": [
+                                                                {
+                                                                  "abilities": {
+                                                                    "type": "minecard:chance",
+                                                                    "value": {
+                                                                      "text_key": "card_ability.minecard.cod",
+                                                                      "chance": 10,
+                                                                      "ability": {
+                                                                        "type": "minecard:chain",
+                                                                        "value": {
+                                                                          "triggers": [
+                                                                            "summon"
+                                                                          ],
+                                                                          "text_key": "",
+                                                                          "abilities": [
+                                                                            {
+                                                                              "cards": [
+                                                                                {
+                                                                                  "entity": "minecraft:cod",
+                                                                                  "cost": 1,
+                                                                                  "health": 1,
+                                                                                  "damage": 1
+                                                                                }
+                                                                              ],
+                                                                              "type": "minecard:constant_cards"
+                                                                            },
+                                                                            {
+                                                                              "placement": "right",
+                                                                              "type": "minecard:place_cards"
+                                                                            },
+                                                                            {
+                                                                              "type": "minecard:history",
+                                                                              "value": {
+                                                                                "icon": {
+                                                                                  "id": "minecraft:book",
+                                                                                  "Count": 1
+                                                                                }
+                                                                              }
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      }
+                                                                    }
+                                                                  },
+                                                                  "entity": "minecraft:cod",
+                                                                  "cost": 1,
+                                                                  "health": 1,
+                                                                  "damage": 1
+                                                                }
+                                                              ],
+                                                              "type": "minecard:constant_cards"
+                                                            },
+                                                            {
+                                                              "placement": "right",
+                                                              "type": "minecard:place_cards"
+                                                            },
+                                                            {
+                                                              "type": "minecard:history",
+                                                              "value": {
+                                                                "icon": {
+                                                                  "id": "minecraft:book",
+                                                                  "Count": 1
+                                                                }
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                      }
+                                                    }
+                                                  },
+                                                  "entity": "minecraft:cod",
+                                                  "cost": 1,
+                                                  "health": 1,
+                                                  "damage": 1
+                                                }
+                                              ],
+                                              "type": "minecard:constant_cards"
+                                            },
+                                            {
+                                              "placement": "right",
+                                              "type": "minecard:place_cards"
+                                            },
+                                            {
+                                              "type": "minecard:history",
+                                              "value": {
+                                                "icon": {
+                                                  "id": "minecraft:book",
+                                                  "Count": 1
+                                                }
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "entity": "minecraft:cod",
+                                  "cost": 1,
+                                  "health": 1,
+                                  "damage": 1
+                                }
+                              ],
+                              "type": "minecard:constant_cards"
+                            },
+                            {
+                              "placement": "right",
+                              "type": "minecard:place_cards"
+                            },
+                            {
+                              "type": "minecard:history",
+                              "value": {
+                                "icon": {
+                                  "id": "minecraft:book",
+                                  "Count": 1
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "entity": "minecraft:cod",
+                  "cost": 1,
+                  "health": 1,
+                  "damage": 1
+                }
+              ],
+              "type": "minecard:constant_cards"
+            },
+            {
+              "placement": "right",
+              "type": "minecard:place_cards"
+            },
+            {
+              "type": "minecard:history",
+              "value": {
+                "icon": {
+                  "id": "minecraft:book",
+                  "Count": 1
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "entity": "minecraft:cod",
+  "cost": 1,
+  "health": 1,
+  "damage": 1
+}

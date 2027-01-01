@@ -1,0 +1,59 @@
+{
+  "additional_data": {
+    "item": {
+      "id": "minecraft:fishing_rod",
+      "Count": 1,
+      "tag": {
+        "Damage": 0
+      }
+    }
+  },
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.fishing_rod",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "enemy_hand"
+              ],
+              "method": {
+                "type": "minecard:choice",
+                "value": {
+                  "discover": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:remove_cards"
+        },
+        {
+          "placement": "your_hand",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            },
+            "visibility": "all"
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:item",
+  "cost": 4,
+  "health": 0,
+  "damage": 0
+}

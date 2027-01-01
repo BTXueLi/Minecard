@@ -1,0 +1,55 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.wandering_trader",
+      "abilities": [
+        {
+          "cards": [
+            "minecard:pufferfish_bucket",
+            "minecard:packed_ice",
+            "minecard:pointed_dripstone"
+          ],
+          "type": "minecard:constant_cards"
+        },
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "collected"
+              ],
+              "method": {
+                "type": "minecard:choice",
+                "value": {
+                  "discover": true
+                }
+              }
+            },
+            "clear": true
+          }
+        },
+        {
+          "placement": "your_hand",
+          "type": "minecard:place_cards"
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:wandering_trader",
+  "cost": 7,
+  "health": 7,
+  "damage": 4
+}

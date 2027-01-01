@@ -1,0 +1,138 @@
+{
+  "properties": {
+    "minecard:undead": 1
+  },
+  "abilities": {
+    "type": "minecard:chain",
+    "value": {
+      "triggers": [
+        "summon"
+      ],
+      "text_key": "card_ability.minecard.zombie_villager",
+      "abilities": [
+        {
+          "type": "minecard:select_cards",
+          "value": {
+            "selection": {
+              "groups": [
+                "your_board"
+              ],
+              "method": {
+                "type": "minecard:all"
+              },
+              "condition": {
+                "type": "minecard:operator",
+                "value": {
+                  "operator": {
+                    "type": "minecard:greater_than",
+                    "value": {
+                      "left": {
+                        "type": "minecard:variable",
+                        "value": {
+                          "type": "minecard:property",
+                          "value": "minecard:undead"
+                        }
+                      },
+                      "right": {
+                        "type": "minecard:constant",
+                        "value": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:modify",
+          "value": {
+            "modifications": [
+              [
+                {
+                  "output": {
+                    "type": "minecard:max_health"
+                  },
+                  "operator": {
+                    "type": "minecard:add",
+                    "value": {
+                      "left": {
+                        "type": "minecard:variable",
+                        "value": {
+                          "type": "minecard:max_health"
+                        }
+                      },
+                      "right": {
+                        "type": "minecard:constant",
+                        "value": 2
+                      }
+                    }
+                  }
+                },
+                {
+                  "output": {
+                    "type": "minecard:damage"
+                  },
+                  "operator": {
+                    "type": "minecard:add",
+                    "value": {
+                      "left": {
+                        "type": "minecard:variable",
+                        "value": {
+                          "type": "minecard:damage"
+                        }
+                      },
+                      "right": {
+                        "type": "minecard:constant",
+                        "value": 2
+                      }
+                    }
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "type": "minecard:trigger_advancement",
+          "value": {
+            "id": "minecard:zombie_buff",
+            "condition": {
+              "type": "minecard:operator",
+              "value": {
+                "operator": {
+                  "type": "minecard:greater_than",
+                  "value": {
+                    "left": {
+                      "type": "minecard:collected_count",
+                      "value": {
+                        "index": 0
+                      }
+                    },
+                    "right": {
+                      "type": "minecard:constant",
+                      "value": 3
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecard:history",
+          "value": {
+            "icon": {
+              "id": "minecraft:book",
+              "Count": 1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "entity": "minecraft:zombie_villager",
+  "cost": 6,
+  "health": 4,
+  "damage": 4
+}
