@@ -1,9 +1,0 @@
-{
-  "properties": {
-    "minecard:thorns": 2
-  },
-  "entity": "minecraft:guardian",
-  "cost": 5,
-  "health": 6,
-  "damage": 4
-}

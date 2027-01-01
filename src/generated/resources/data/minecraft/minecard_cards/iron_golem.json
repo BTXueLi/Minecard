@@ -1,9 +1,0 @@
-{
-  "properties": {
-    "minecard:taunt": 1
-  },
-  "entity": "minecraft:iron_golem",
-  "cost": 8,
-  "health": 7,
-  "damage": 7
-}
