@@ -626,6 +626,12 @@ public class GameScreen extends Screen implements GameClient {
 		return poseStack;
 	}
 
+	// GameBackground draws a full-screen opaque scene; skip vanilla's blurred menu
+	// background, which would blur the whole framebuffer (including the cards drawn above).
+	@Override
+	public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+	}
+
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float unused) {
 		guiGraphics = graphics;
