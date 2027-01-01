@@ -1,0 +1,48 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "self"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:remove_cards"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:variable"
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:place_cards",
+        "placement": "your_hand"
+      }
+    ],
+    "text_key": "card_ability.minecard.squid",
+    "triggers": [
+      "hurt"
+    ]
+  },
+  "cost": 1,
+  "damage": 1,
+  "entity": "minecraft:squid",
+  "health": 1
+}

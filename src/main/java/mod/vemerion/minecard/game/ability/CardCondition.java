@@ -1,0 +1,221 @@
+package mod.vemerion.minecard.game.ability;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import mod.vemerion.minecard.game.Card;
+import mod.vemerion.minecard.init.ModCardConditions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+public abstract class CardCondition {
+
+	public static final Codec<CardCondition> CODEC = Codec.lazyInitialized(() -> ModCardConditions
+			.getRegistry().byNameCodec().dispatch("type", CardCondition::getType, CardConditionType::codec));
+
+	private CardCondition() {
+	}
+
+	protected abstract CardConditionType<?> getType();
+
+	public boolean isEmpty() {
+		return false;
+	}
+
+	public abstract boolean test(Card t, Collected collected);
+
+	public List<Card> filter(List<Card> cards, Collected collected) {
+		return cards.stream().filter(c -> test(c, collected)).collect(Collectors.toCollection(() -> new ArrayList<>()));
+	}
+
+	public static class CardConditionType<T extends CardCondition> {
+		private final MapCodec<T> codec;
+
+		public CardConditionType(Codec<T> codec) {
+			this(MapCodec.assumeMapUnsafe(codec));
+			}
+
+			public CardConditionType(MapCodec<T> codec) {
+			this.codec = codec;
+		}	MapCodec<T> codec() {
+		return codec;
+	}
+	}
+
+	public static class NoCondition extends CardCondition {
+
+		public static final NoCondition NO_CONDITION = new NoCondition();
+
+		public static final Codec<NoCondition> CODEC = Codec.unit(NO_CONDITION);
+
+		public NoCondition() {
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return true;
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.NO_CONDITION.get();
+		}
+
+		public boolean isEmpty() {
+			return true;
+		}
+	}
+
+	public static class And extends CardCondition {
+
+		public static final Codec<And> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> instance
+						.group(CardCondition.CODEC.fieldOf("left").forGetter(And::getLeft),
+								CardCondition.CODEC.fieldOf("right").forGetter(And::getRight))
+						.apply(instance, And::new)));
+
+		private final CardCondition left, right;
+
+		public And(CardCondition left, CardCondition right) {
+			this.left = left;
+			this.right = right;
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return left.test(t, collected) && right.test(t, collected);
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.AND.get();
+		}
+
+		public CardCondition getLeft() {
+			return left;
+		}
+
+		public CardCondition getRight() {
+			return right;
+		}
+	}
+
+	public static class Or extends CardCondition {
+
+		public static final Codec<Or> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> instance
+						.group(CardCondition.CODEC.fieldOf("left").forGetter(Or::getLeft),
+								CardCondition.CODEC.fieldOf("right").forGetter(Or::getRight))
+						.apply(instance, Or::new)));
+
+		private final CardCondition left, right;
+
+		public Or(CardCondition left, CardCondition right) {
+			this.left = left;
+			this.right = right;
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return left.test(t, collected) || right.test(t, collected);
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.OR.get();
+		}
+
+		public CardCondition getLeft() {
+			return left;
+		}
+
+		public CardCondition getRight() {
+			return right;
+		}
+	}
+
+	public static class Not extends CardCondition {
+
+		public static final Codec<Not> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder
+				.create(instance -> instance.group(CardCondition.CODEC.fieldOf("inner").forGetter(Not::getInner))
+						.apply(instance, Not::new)));
+
+		private final CardCondition inner;
+
+		public Not(CardCondition inner) {
+			this.inner = inner;
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return !inner.test(t, collected);
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.NOT.get();
+		}
+
+		public CardCondition getInner() {
+			return inner;
+		}
+	}
+
+	public static class Entity extends CardCondition {
+
+		public static final Codec<Entity> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> instance
+						.group(BuiltInRegistries.ENTITY_TYPE.byNameCodec().fieldOf("inner").forGetter(Entity::getEntity))
+						.apply(instance, Entity::new)));
+
+		private final EntityType<?> entity;
+
+		public Entity(EntityType<?> entity) {
+			this.entity = entity;
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return t.getType().orElse(null) == entity;
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.ENTITY.get();
+		}
+
+		public EntityType<?> getEntity() {
+			return entity;
+		}
+	}
+
+	public static class OperatorCondition extends CardCondition {
+
+		public static final Codec<OperatorCondition> CODEC = Codec.lazyInitialized(() -> RecordCodecBuilder.create(instance -> instance
+						.group(CardOperator.CODEC.fieldOf("operator").forGetter(OperatorCondition::getOperator))
+						.apply(instance, OperatorCondition::new)));
+
+		private final CardOperator operator;
+
+		public OperatorCondition(CardOperator operator) {
+			this.operator = operator;
+		}
+
+		@Override
+		public boolean test(Card t, Collected collected) {
+			return operator.evaluate(new Random(0), t, collected) > 0;
+		}
+
+		@Override
+		protected CardConditionType<?> getType() {
+			return ModCardConditions.OPERATOR.get();
+		}
+
+		public CardOperator getOperator() {
+			return operator;
+		}
+	}
+}

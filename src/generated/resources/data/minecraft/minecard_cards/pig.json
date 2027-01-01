@@ -1,0 +1,57 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "condition": {
+            "type": "minecard:entity",
+            "inner": "minecraft:player"
+          },
+          "groups": [
+            "your_board"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:animation",
+        "animation": "minecard:throw_pork"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": 3
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.pig",
+    "triggers": [
+      "death"
+    ]
+  },
+  "cost": 2,
+  "damage": 3,
+  "entity": "minecraft:pig",
+  "health": 2
+}

@@ -1,0 +1,58 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "enemy_board"
+          ],
+          "method": {
+            "type": "minecard:random",
+            "count": 1,
+            "repeat": false
+          }
+        }
+      },
+      {
+        "type": "minecard:animation",
+        "animation": "minecard:shoot_arrow"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": -1
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.skeleton",
+    "triggers": [
+      "tick"
+    ]
+  },
+  "cost": 4,
+  "damage": 1,
+  "entity": "minecraft:skeleton",
+  "health": 4,
+  "properties": {
+    "minecard:undead": 1
+  }
+}

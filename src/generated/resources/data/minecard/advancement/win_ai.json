@@ -1,0 +1,29 @@
+{
+  "parent": "minecard:root",
+  "criteria": {
+    "won_agains_ai": {
+      "conditions": {
+        "type": "win_ai"
+      },
+      "trigger": "minecard:finish_game"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.minecard.win_ai.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:redstone"
+    },
+    "title": {
+      "translate": "advancements.minecard.win_ai.title"
+    }
+  },
+  "requirements": [
+    [
+      "won_agains_ai"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

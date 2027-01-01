@@ -1,0 +1,414 @@
+{
+  "absorption_potion": {
+    "type": "minecard:potion",
+    "color": {
+      "blue": 0.38,
+      "green": 0.36,
+      "red": 0.46
+    }
+  },
+  "egg_splash": {
+    "type": "minecard:splash",
+    "color": {
+      "blue": 0.61,
+      "green": 0.81,
+      "red": 0.88
+    }
+  },
+  "elder_guardian": {
+    "type": "minecard:potion",
+    "color": {
+      "blue": 0.09,
+      "green": 0.26,
+      "red": 0.29
+    }
+  },
+  "ender_dragon": {
+    "type": "minecard:ender_dragon"
+  },
+  "evoker_fangs": {
+    "type": "minecard:charge",
+    "duration": 30,
+    "entity": "minecraft:evoker_fangs",
+    "moving": false,
+    "size": 30,
+    "sound_delay": 10,
+    "start_sound": "minecraft:entity.evoker_fangs.attack"
+  },
+  "fireball": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:orange_splash",
+    "impact_sound": "minecraft:entity.generic.explode",
+    "item": {
+      "count": 1,
+      "id": "minecraft:fire_charge"
+    },
+    "start_sound": "minecraft:entity.ghast.shoot"
+  },
+  "glow": {
+    "type": "minecard:glow"
+  },
+  "goat_charge": {
+    "type": "minecard:charge",
+    "duration": 25,
+    "duration_sound": "minecraft:entity.horse.gallop",
+    "entity": "minecraft:goat",
+    "impact_sound": "minecraft:entity.goat.ram_impact",
+    "moving": true,
+    "size": 25,
+    "sound_delay": 0
+  },
+  "green_splash": {
+    "type": "minecard:splash",
+    "color": {
+      "blue": 0.14,
+      "green": 0.54,
+      "red": 0.37
+    }
+  },
+  "healing_potion": {
+    "type": "minecard:potion",
+    "color": {
+      "blue": 0.14,
+      "green": 0.14,
+      "red": 0.97
+    }
+  },
+  "lightning_bolt": {
+    "type": "minecard:charge",
+    "duration": 30,
+    "entity": "minecraft:lightning_bolt",
+    "moving": false,
+    "size": 15,
+    "start_sound": "minecraft:entity.lightning_bolt.impact"
+  },
+  "llama_spit": {
+    "type": "minecard:charge",
+    "duration": 15,
+    "entity": "minecraft:llama_spit",
+    "impact_sound": "minecraft:entity.generic.hurt",
+    "moving": true,
+    "size": 25,
+    "start_sound": "minecraft:entity.llama.spit"
+  },
+  "orange_splash": {
+    "type": "minecard:splash",
+    "color": {
+      "blue": 0.0,
+      "green": 0.4,
+      "red": 1.0
+    }
+  },
+  "origin_explosion": {
+    "type": "minecard:explosion",
+    "apply_to_origin": true,
+    "apply_to_targets": false
+  },
+  "poison_potion": {
+    "type": "minecard:potion",
+    "color": {
+      "blue": 0.19,
+      "green": 0.58,
+      "red": 0.31
+    }
+  },
+  "ravager_charge": {
+    "type": "minecard:charge",
+    "duration": 25,
+    "duration_sound": "minecraft:entity.ravager.step",
+    "entity": "minecraft:ravager",
+    "impact_sound": "minecraft:entity.ravager.attack",
+    "moving": true,
+    "size": 15,
+    "sound_delay": 0
+  },
+  "shoot_arrow": {
+    "type": "minecard:charge",
+    "duration": 12,
+    "entity": "minecraft:arrow",
+    "impact_sound": "minecraft:entity.arrow.hit",
+    "moving": true,
+    "size": 25,
+    "start_sound": "minecraft:entity.arrow.shoot"
+  },
+  "soul_sand": {
+    "type": "minecard:block",
+    "block": "minecraft:soul_sand"
+  },
+  "splash_potion_of_harming": {
+    "type": "minecard:potion",
+    "color": {
+      "blue": 0.04,
+      "green": 0.04,
+      "red": 0.26
+    }
+  },
+  "target_explosion": {
+    "type": "minecard:explosion",
+    "apply_to_origin": false,
+    "apply_to_targets": true
+  },
+  "throw_absorption_potion": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:absorption_potion",
+    "impact_sound": "minecraft:entity.splash_potion.break",
+    "item": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:turtle_master"
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "start_sound": "minecraft:entity.splash_potion.throw"
+  },
+  "throw_amethyst_shard": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:block.amethyst_block.break",
+    "item": {
+      "count": 1,
+      "id": "minecraft:amethyst_shard"
+    }
+  },
+  "throw_bamboo": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:green_splash",
+    "item": {
+      "count": 1,
+      "id": "minecraft:bamboo"
+    }
+  },
+  "throw_egg": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:egg_splash",
+    "impact_sound": "minecraft:entity.chicken.egg",
+    "item": {
+      "count": 1,
+      "id": "minecraft:egg"
+    },
+    "start_sound": "minecraft:entity.egg.throw"
+  },
+  "throw_enchanted_golden_apple": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.burp",
+    "item": {
+      "count": 1,
+      "id": "minecraft:enchanted_golden_apple"
+    }
+  },
+  "throw_ender_pearl": {
+    "type": "minecard:throw_item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:ender_pearl"
+    },
+    "start_sound": "minecraft:entity.ender_pearl.throw"
+  },
+  "throw_healing_potion": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:healing_potion",
+    "impact_sound": "minecraft:entity.splash_potion.break",
+    "item": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:healing"
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "start_sound": "minecraft:entity.splash_potion.throw"
+  },
+  "throw_iron_boots": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:item.armor.equip_iron",
+    "item": {
+      "count": 1,
+      "id": "minecraft:iron_boots"
+    }
+  },
+  "throw_iron_sword": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:item.armor.equip_iron",
+    "item": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    }
+  },
+  "throw_leather_chestplate": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:item.armor.equip_leather",
+    "item": {
+      "count": 1,
+      "id": "minecraft:leather_chestplate"
+    }
+  },
+  "throw_milk": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:white_splash",
+    "impact_sound": "minecraft:entity.generic.drink",
+    "item": {
+      "count": 1,
+      "id": "minecraft:milk_bucket"
+    }
+  },
+  "throw_mushroom_stew": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.burp",
+    "item": {
+      "count": 1,
+      "id": "minecraft:mushroom_stew"
+    }
+  },
+  "throw_packed_ice": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.hurt_freeze",
+    "item": {
+      "count": 1,
+      "id": "minecraft:packed_ice"
+    }
+  },
+  "throw_pointed_dripstone": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:block.dripstone_block.fall",
+    "item": {
+      "count": 1,
+      "id": "minecraft:pointed_dripstone"
+    }
+  },
+  "throw_poison_potion": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:poison_potion",
+    "impact_sound": "minecraft:entity.splash_potion.break",
+    "item": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:poison"
+        }
+      },
+      "count": 1,
+      "id": "minecraft:potion"
+    },
+    "start_sound": "minecraft:entity.splash_potion.throw"
+  },
+  "throw_pork": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.burp",
+    "item": {
+      "count": 1,
+      "id": "minecraft:porkchop"
+    }
+  },
+  "throw_pumpkin": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:block.pumpkin.carve",
+    "item": {
+      "count": 1,
+      "id": "minecraft:pumpkin"
+    }
+  },
+  "throw_rabbit_foot": {
+    "type": "minecard:throw_item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:rabbit_foot"
+    }
+  },
+  "throw_rotten_flesh": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.burp",
+    "item": {
+      "count": 1,
+      "id": "minecraft:rotten_flesh"
+    }
+  },
+  "throw_scute": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:green_splash",
+    "impact_sound": "minecraft:entity.turtle.egg_break",
+    "item": {
+      "count": 1,
+      "id": "minecraft:turtle_scute"
+    },
+    "start_sound": "minecraft:entity.turtle.lay_egg"
+  },
+  "throw_shield": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:item.shield.block",
+    "item": {
+      "count": 1,
+      "id": "minecraft:shield"
+    }
+  },
+  "throw_snowball": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:white_splash",
+    "impact_sound": "minecraft:entity.generic.hurt",
+    "item": {
+      "count": 1,
+      "id": "minecraft:snowball"
+    },
+    "start_sound": "minecraft:entity.snowball.throw"
+  },
+  "throw_splash_potion_of_harming": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:splash_potion_of_harming",
+    "impact_sound": "minecraft:entity.splash_potion.break",
+    "item": {
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:harming"
+        }
+      },
+      "count": 1,
+      "id": "minecraft:splash_potion"
+    },
+    "start_sound": "minecraft:entity.splash_potion.throw"
+  },
+  "throw_sweet_berries": {
+    "type": "minecard:throw_item",
+    "impact_sound": "minecraft:entity.player.burp",
+    "item": {
+      "count": 1,
+      "id": "minecraft:sweet_berries"
+    }
+  },
+  "throw_trident": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:lightning_bolt",
+    "impact_sound": "minecraft:item.trident.hit",
+    "item": {
+      "count": 1,
+      "id": "minecraft:trident"
+    },
+    "start_sound": "minecraft:item.trident.throw"
+  },
+  "throw_web": {
+    "type": "minecard:throw_item",
+    "item": {
+      "count": 1,
+      "id": "minecraft:cobweb"
+    }
+  },
+  "white_splash": {
+    "type": "minecard:splash",
+    "color": {
+      "blue": 1.0,
+      "green": 1.0,
+      "red": 1.0
+    }
+  },
+  "wither": {
+    "type": "minecard:wither"
+  },
+  "wither_projectile": {
+    "type": "minecard:throw_item",
+    "end_animation": "minecard:target_explosion",
+    "item": {
+      "count": 1,
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "start_sound": "minecraft:entity.wither.shoot"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "minecard:root",
+  "criteria": {
+    "won_game": {
+      "conditions": {
+        "type": "win_game"
+      },
+      "trigger": "minecard:finish_game"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.minecard.win.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecard:game"
+    },
+    "title": {
+      "translate": "advancements.minecard.win.title"
+    }
+  },
+  "requirements": [
+    [
+      "won_game"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

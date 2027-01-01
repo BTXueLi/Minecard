@@ -1,0 +1,55 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "enemy_board",
+            "your_board"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:animation",
+        "animation": "minecard:glow"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": 0
+              },
+              "output": {
+                "type": "minecard:property",
+                "property": "minecard:stealth"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.glow_squid",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 3,
+  "damage": 2,
+  "entity": "minecraft:glow_squid",
+  "health": 2
+}

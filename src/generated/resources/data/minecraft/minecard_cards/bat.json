@@ -1,0 +1,53 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "condition": {
+            "type": "minecard:entity",
+            "inner": "minecraft:player"
+          },
+          "groups": [
+            "your_board"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": 1
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.bat",
+    "triggers": [
+      "attack"
+    ]
+  },
+  "cost": 1,
+  "damage": 1,
+  "entity": "minecraft:bat",
+  "health": 2
+}

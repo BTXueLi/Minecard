@@ -1,0 +1,13 @@
+{
+  "abilities": {
+    "type": "minecard:game_over",
+    "text_key": "card_ability.minecard.player",
+    "triggers": [
+      "death"
+    ]
+  },
+  "cost": 0,
+  "damage": 0,
+  "entity": "minecraft:player",
+  "health": 30
+}

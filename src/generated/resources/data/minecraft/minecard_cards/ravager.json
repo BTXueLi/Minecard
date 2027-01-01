@@ -1,0 +1,123 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "self"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:move_collected",
+        "clear_destination": false,
+        "clear_source": true,
+        "destination": 1,
+        "source": 0
+      },
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "target_adjacent"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:animation",
+        "animation": "minecard:ravager_charge"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:negate",
+                "inner": {
+                  "type": "minecard:collected_any",
+                  "index": 1,
+                  "inner": {
+                    "type": "minecard:variable"
+                  }
+                }
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      },
+      {
+        "type": "minecard:select_cards",
+        "clear": true,
+        "selection": {
+          "condition": {
+            "type": "minecard:not",
+            "inner": {
+              "type": "minecard:operator",
+              "operator": {
+                "type": "minecard:greater_than",
+                "left": {
+                  "type": "minecard:variable"
+                },
+                "right": {
+                  "type": "minecard:constant",
+                  "value": 0
+                }
+              }
+            }
+          },
+          "groups": [
+            "collected"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:trigger_advancement",
+        "condition": {
+          "type": "minecard:operator",
+          "operator": {
+            "type": "minecard:greater_than",
+            "left": {
+              "type": "minecard:collected_count",
+              "index": 0
+            },
+            "right": {
+              "type": "minecard:constant",
+              "value": 1
+            }
+          }
+        },
+        "id": "minecard:sweeping_edge"
+      }
+    ],
+    "text_key": "card_ability.minecard.ravager",
+    "triggers": [
+      "attack"
+    ]
+  },
+  "cost": 9,
+  "damage": 4,
+  "entity": "minecraft:ravager",
+  "health": 10
+}

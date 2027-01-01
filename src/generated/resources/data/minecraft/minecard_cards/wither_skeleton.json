@@ -1,0 +1,56 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "condition": {
+            "type": "minecard:entity",
+            "inner": "minecraft:wither"
+          },
+          "groups": [
+            "your_hand",
+            "your_deck"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:add",
+                "left": {
+                  "type": "minecard:variable"
+                },
+                "right": {
+                  "type": "minecard:constant",
+                  "value": -2
+                }
+              },
+              "output": {
+                "type": "minecard:cost"
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    "text_key": "card_ability.minecard.wither_skeleton",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 5,
+  "damage": 4,
+  "entity": "minecraft:wither_skeleton",
+  "health": 6,
+  "properties": {
+    "minecard:undead": 1
+  }
+}

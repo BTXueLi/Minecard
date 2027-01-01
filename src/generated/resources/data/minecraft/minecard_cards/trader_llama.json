@@ -1,0 +1,81 @@
+{
+  "abilities": {
+    "type": "minecard:choice",
+    "abilities": [
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:select_cards",
+            "selection": {
+              "groups": [
+                "enemy_board",
+                "your_board"
+              ],
+              "method": {
+                "type": "minecard:choice",
+                "discover": false
+              }
+            }
+          },
+          {
+            "type": "minecard:animation",
+            "animation": "minecard:llama_spit"
+          },
+          {
+            "type": "minecard:modify",
+            "modifications": [
+              [
+                {
+                  "operator": {
+                    "type": "minecard:constant",
+                    "value": -2
+                  },
+                  "output": {
+                    "type": "minecard:health"
+                  }
+                }
+              ]
+            ]
+          },
+          {
+            "type": "minecard:history",
+            "icon": {
+              "count": 1,
+              "id": "minecraft:book"
+            }
+          }
+        ],
+        "text_key": "card_ability.minecard.trader_llama_spit",
+        "triggers": [
+          "summon"
+        ]
+      },
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:draw_cards",
+            "count": 1
+          },
+          {
+            "type": "minecard:history",
+            "icon": {
+              "count": 1,
+              "id": "minecraft:book"
+            }
+          }
+        ],
+        "text_key": "card_ability.minecard.trader_llama_draw",
+        "triggers": [
+          "summon"
+        ]
+      }
+    ],
+    "text_key": "card_ability.minecard.trader_llama"
+  },
+  "cost": 5,
+  "damage": 4,
+  "entity": "minecraft:trader_llama",
+  "health": 4
+}

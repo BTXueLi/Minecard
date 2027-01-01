@@ -1,0 +1,59 @@
+{
+  "ability": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "self"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": -1
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            },
+            {
+              "operator": {
+                "type": "minecard:add",
+                "left": {
+                  "type": "minecard:variable",
+                  "property": "minecard:burn"
+                },
+                "right": {
+                  "type": "minecard:constant",
+                  "value": -1
+                }
+              },
+              "output": {
+                "type": "minecard:property",
+                "property": "minecard:burn"
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    "text_key": "",
+    "triggers": [
+      "tick"
+    ]
+  },
+  "item": {
+    "count": 1,
+    "id": "minecraft:lava_bucket"
+  }
+}

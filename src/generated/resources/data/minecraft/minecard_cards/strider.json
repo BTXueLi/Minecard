@@ -1,0 +1,50 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "adjacent"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": 0
+              },
+              "output": {
+                "type": "minecard:property",
+                "property": "minecard:burn"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.strider",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 4,
+  "damage": 4,
+  "entity": "minecraft:strider",
+  "health": 5
+}

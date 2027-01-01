@@ -1,0 +1,29 @@
+{
+  "parent": "minecard:root",
+  "criteria": {
+    "tutorial": {
+      "conditions": {
+        "type": "complete_tutorial"
+      },
+      "trigger": "minecard:finish_game"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.minecard.tutorial.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancements.minecard.tutorial.title"
+    }
+  },
+  "requirements": [
+    [
+      "tutorial"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

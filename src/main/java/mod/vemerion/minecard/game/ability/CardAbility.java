@@ -1,0 +1,52 @@
+package mod.vemerion.minecard.game.ability;
+
+import java.util.List;
+import java.util.Set;
+
+import javax.annotation.Nullable;
+
+import com.mojang.serialization.Codec;
+
+import mod.vemerion.minecard.game.Card;
+import mod.vemerion.minecard.game.PlayerState;
+import mod.vemerion.minecard.game.Receiver;
+import mod.vemerion.minecard.init.ModCardAbilities;
+import net.minecraft.network.chat.Component;
+
+public abstract class CardAbility {
+
+	public static final Codec<CardAbility> CODEC = Codec.lazyInitialized(() -> ModCardAbilities.getRegistry()
+			.byNameCodec().dispatch("type", CardAbility::getType, CardAbilityType::codec));
+
+	protected final Set<CardAbilityTrigger> triggers;
+	protected final String textKey;
+
+	public CardAbility(Set<CardAbilityTrigger> triggers, String textKey) {
+		this.triggers = triggers;
+		this.textKey = textKey;
+	}
+
+	protected abstract CardAbilityType<?> getType();
+
+	protected abstract void invoke(List<Receiver> receivers, PlayerState state, Card card, @Nullable Card other,
+			Collected collected);
+
+	public Component getText() {
+		return textKey.isEmpty() ? Component.empty() : Component.translatable(textKey);
+	}
+
+	public Set<CardAbilityTrigger> getTriggers() {
+		return triggers;
+	}
+
+	public String getTextKey() {
+		return textKey;
+	}
+
+	public void trigger(CardAbilityTrigger trigger, List<Receiver> receivers, PlayerState state, Card card,
+			Card target) {
+		if (triggers.contains(trigger)) {
+			invoke(receivers, state, card, target, new Collected());
+		}
+	}
+}

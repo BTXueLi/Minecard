@@ -1,0 +1,9 @@
+{
+  "cost": 4,
+  "damage": 4,
+  "entity": "minecraft:horse",
+  "health": 2,
+  "properties": {
+    "minecard:charge": 1
+  }
+}

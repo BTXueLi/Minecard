@@ -1,0 +1,26 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:draw_cards",
+        "count": 1
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.donkey",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 3,
+  "damage": 2,
+  "entity": "minecraft:donkey",
+  "health": 2
+}

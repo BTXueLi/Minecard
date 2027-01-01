@@ -1,0 +1,9 @@
+{
+  "cost": 6,
+  "damage": 6,
+  "entity": "minecraft:piglin_brute",
+  "health": 5,
+  "properties": {
+    "minecard:taunt": 1
+  }
+}

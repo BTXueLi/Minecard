@@ -1,0 +1,89 @@
+{
+  "ability": {
+    "type": "minecard:multi",
+    "abilities": [
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:select_cards",
+            "selection": {
+              "groups": [
+                "self"
+              ],
+              "method": {
+                "type": "minecard:all"
+              }
+            }
+          },
+          {
+            "type": "minecard:modify",
+            "modifications": [
+              [
+                {
+                  "operator": {
+                    "type": "minecard:add",
+                    "left": {
+                      "type": "minecard:variable",
+                      "property": "minecard:ready"
+                    },
+                    "right": {
+                      "type": "minecard:constant",
+                      "value": -1
+                    }
+                  },
+                  "output": {
+                    "type": "minecard:property",
+                    "property": "minecard:ready"
+                  }
+                }
+              ]
+            ]
+          }
+        ],
+        "text_key": "",
+        "triggers": [
+          "attack"
+        ]
+      },
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:select_cards",
+            "selection": {
+              "groups": [
+                "self"
+              ],
+              "method": {
+                "type": "minecard:all"
+              }
+            }
+          },
+          {
+            "type": "minecard:modify",
+            "modifications": [
+              [
+                {
+                  "operator": {
+                    "type": "minecard:constant",
+                    "value": 0
+                  },
+                  "output": {
+                    "type": "minecard:property",
+                    "property": "minecard:ready"
+                  }
+                }
+              ]
+            ]
+          }
+        ],
+        "text_key": "",
+        "triggers": [
+          "tick"
+        ]
+      }
+    ]
+  },
+  "item": {}
+}

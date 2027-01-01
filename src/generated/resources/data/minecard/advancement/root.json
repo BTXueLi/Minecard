@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_card": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecard:card"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "minecard:textures/block/game_top.png",
+    "description": {
+      "translate": "advancements.minecard.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "minecard:empty_card_full"
+    },
+    "title": {
+      "translate": "advancements.minecard.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_card"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,91 @@
+{
+  "abilities": {
+    "type": "minecard:multi",
+    "abilities": [
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:select_cards",
+            "selection": {
+              "groups": [
+                "target"
+              ],
+              "method": {
+                "type": "minecard:all"
+              }
+            }
+          },
+          {
+            "type": "minecard:modify",
+            "modifications": [
+              [
+                {
+                  "operator": {
+                    "type": "minecard:add",
+                    "left": {
+                      "type": "minecard:variable",
+                      "property": "minecard:burn"
+                    },
+                    "right": {
+                      "type": "minecard:constant",
+                      "value": 2
+                    }
+                  },
+                  "output": {
+                    "type": "minecard:property",
+                    "property": "minecard:burn"
+                  }
+                }
+              ]
+            ]
+          }
+        ],
+        "text_key": "card_ability.minecard.magma_cube",
+        "triggers": [
+          "attack"
+        ]
+      },
+      {
+        "type": "minecard:chain",
+        "abilities": [
+          {
+            "type": "minecard:constant_cards",
+            "cards": [
+              "minecard:medium_magma_cube"
+            ]
+          },
+          {
+            "type": "minecard:place_cards",
+            "placement": "left"
+          },
+          {
+            "type": "minecard:place_cards",
+            "placement": "right"
+          },
+          {
+            "type": "minecard:constant_cards",
+            "cards": [
+              "minecard:medium_magma_cube"
+            ]
+          },
+          {
+            "type": "minecard:history",
+            "icon": {
+              "count": 1,
+              "id": "minecraft:book"
+            }
+          }
+        ],
+        "text_key": "card_ability.minecard.splitter",
+        "triggers": [
+          "death"
+        ]
+      }
+    ]
+  },
+  "cost": 9,
+  "damage": 4,
+  "entity": "minecraft:magma_cube",
+  "health": 4
+}

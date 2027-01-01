@@ -1,0 +1,46 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "condition": {
+            "type": "minecard:entity",
+            "inner": "minecraft:enderman"
+          },
+          "groups": [
+            "your_deck"
+          ],
+          "method": {
+            "type": "minecard:random",
+            "count": 1,
+            "repeat": false
+          }
+        }
+      },
+      {
+        "type": "minecard:remove_cards"
+      },
+      {
+        "type": "minecard:place_cards",
+        "placement": "your_hand"
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.endermite",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 3,
+  "damage": 2,
+  "entity": "minecraft:endermite",
+  "health": 1
+}

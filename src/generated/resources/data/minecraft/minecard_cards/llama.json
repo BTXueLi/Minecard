@@ -1,0 +1,55 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "enemy_board",
+            "your_board"
+          ],
+          "method": {
+            "type": "minecard:choice",
+            "discover": false
+          }
+        }
+      },
+      {
+        "type": "minecard:animation",
+        "animation": "minecard:llama_spit"
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": -1
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      },
+      {
+        "type": "minecard:history",
+        "icon": {
+          "count": 1,
+          "id": "minecraft:book"
+        }
+      }
+    ],
+    "text_key": "card_ability.minecard.llama",
+    "triggers": [
+      "summon"
+    ]
+  },
+  "cost": 1,
+  "damage": 1,
+  "entity": "minecraft:llama",
+  "health": 1
+}

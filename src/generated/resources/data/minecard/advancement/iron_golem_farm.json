@@ -1,0 +1,30 @@
+{
+  "parent": "minecard:root",
+  "criteria": {
+    "iron_golem_farm": {
+      "conditions": {
+        "id": "minecard:iron_golem_farm"
+      },
+      "trigger": "minecard:game"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.minecard.iron_golem_farm.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.minecard.iron_golem_farm.title"
+    }
+  },
+  "requirements": [
+    [
+      "iron_golem_farm"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

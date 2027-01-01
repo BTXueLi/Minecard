@@ -1,0 +1,30 @@
+{
+  "parent": "minecard:root",
+  "criteria": {
+    "discount_wither": {
+      "conditions": {
+        "id": "minecard:discount_wither"
+      },
+      "trigger": "minecard:game"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.minecard.discount_wither.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:wither_skeleton_skull"
+    },
+    "title": {
+      "translate": "advancements.minecard.discount_wither.title"
+    }
+  },
+  "requirements": [
+    [
+      "discount_wither"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

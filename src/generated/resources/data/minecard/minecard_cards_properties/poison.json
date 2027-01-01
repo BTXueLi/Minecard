@@ -1,0 +1,55 @@
+{
+  "ability": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "condition": {
+            "type": "minecard:operator",
+            "operator": {
+              "type": "minecard:greater_than",
+              "left": {
+                "type": "minecard:variable"
+              },
+              "right": {
+                "type": "minecard:constant",
+                "value": 1
+              }
+            }
+          },
+          "groups": [
+            "self"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:constant",
+                "value": -1
+              },
+              "output": {
+                "type": "minecard:health"
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    "text_key": "",
+    "triggers": [
+      "tick"
+    ]
+  },
+  "item": {
+    "count": 1,
+    "id": "minecraft:spider_eye"
+  }
+}

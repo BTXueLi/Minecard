@@ -1,0 +1,53 @@
+{
+  "abilities": {
+    "type": "minecard:chain",
+    "abilities": [
+      {
+        "type": "minecard:select_cards",
+        "selection": {
+          "groups": [
+            "target"
+          ],
+          "method": {
+            "type": "minecard:all"
+          }
+        }
+      },
+      {
+        "type": "minecard:modify",
+        "modifications": [
+          [
+            {
+              "operator": {
+                "type": "minecard:add",
+                "left": {
+                  "type": "minecard:variable",
+                  "property": "minecard:freeze"
+                },
+                "right": {
+                  "type": "minecard:constant",
+                  "value": 2
+                }
+              },
+              "output": {
+                "type": "minecard:property",
+                "property": "minecard:freeze"
+              }
+            }
+          ]
+        ]
+      }
+    ],
+    "text_key": "card_ability.minecard.stray",
+    "triggers": [
+      "attack"
+    ]
+  },
+  "cost": 2,
+  "damage": 2,
+  "entity": "minecraft:stray",
+  "health": 2,
+  "properties": {
+    "minecard:undead": 1
+  }
+}

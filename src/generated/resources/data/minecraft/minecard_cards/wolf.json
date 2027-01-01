@@ -1,0 +1,9 @@
+{
+  "cost": 4,
+  "damage": 3,
+  "entity": "minecraft:wolf",
+  "health": 5,
+  "properties": {
+    "minecard:taunt": 1
+  }
+}
