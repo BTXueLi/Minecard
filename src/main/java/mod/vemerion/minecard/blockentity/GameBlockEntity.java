@@ -44,6 +44,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -248,11 +249,47 @@ public class GameBlockEntity extends BlockEntity {
 			setChanged();
 		} else if (stack.is(Items.REDSTONE)
 				&& state.getPlayerStates().stream().noneMatch(s -> AIPlayer.isAi(s.getId()))) {
-			addAIPlayer();
+			// Single player: join with the full deck the player is carrying, then add the AI.
+			if (state.getPlayerStates().stream().noneMatch(s -> s.getId().equals(id))) {
+				var deck = findDeck(player);
+				if (deck.isEmpty()) {
+					player.sendSystemMessage(Component.translatable(Helper.chat("not_enough_cards")));
+					return;
+				}
+				addRealPlayer(player, deck);
+			}
+			if (state.getPlayerStates().stream().anyMatch(s -> s.getId().equals(id))) {
+				addAIPlayer();
+			}
 			setChanged();
 		} else {
 			player.sendSystemMessage(Component.translatable(Helper.chat("game_interactions")));
 		}
+	}
+
+	private ItemStack findDeck(Player player) {
+		for (var held : List.of(player.getMainHandItem(), player.getOffhandItem())) {
+			if (isFullDeck(held))
+				return held;
+		}
+		for (var item : player.getInventory().items) {
+			if (isFullDeck(item))
+				return item;
+		}
+		return ItemStack.EMPTY;
+	}
+
+	private boolean isFullDeck(ItemStack stack) {
+		if (!stack.is(ModItems.DECK.get()))
+			return false;
+		var data = DeckData.get(stack);
+		if (data.isEmpty())
+			return false;
+		for (int i = 0; i < data.get().getSlots(); i++) {
+			if (data.get().getStackInSlot(i).isEmpty())
+				return false;
+		}
+		return true;
 	}
 
 	private void startTutorial(ServerPlayer player) {
