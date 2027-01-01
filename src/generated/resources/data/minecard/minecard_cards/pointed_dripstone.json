@@ -28,7 +28,10 @@
                 "type": "minecard:add",
                 "left": {
                   "type": "minecard:variable",
-                  "property": "minecard:thorns"
+                  "value": {
+                    "type": "minecard:property",
+                    "property": "minecard:thorns"
+                  }
                 },
                 "right": {
                   "type": "minecard:constant",

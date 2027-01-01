@@ -30,7 +30,10 @@
                 "type": "minecard:add",
                 "left": {
                   "type": "minecard:variable",
-                  "property": "minecard:burn"
+                  "value": {
+                    "type": "minecard:property",
+                    "property": "minecard:burn"
+                  }
                 },
                 "right": {
                   "type": "minecard:constant",

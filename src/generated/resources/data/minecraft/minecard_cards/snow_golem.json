@@ -36,7 +36,10 @@
                 "type": "minecard:add",
                 "left": {
                   "type": "minecard:variable",
-                  "property": "minecard:freeze"
+                  "value": {
+                    "type": "minecard:property",
+                    "property": "minecard:freeze"
+                  }
                 },
                 "right": {
                   "type": "minecard:constant",

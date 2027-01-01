@@ -24,7 +24,7 @@ public class DeckData extends ComponentItemHandler {
 
 	@Override
 	public boolean isItemValid(int slot, ItemStack stack) {
-		return stack.is(ModItems.CARD.get());
+		return stack.isEmpty() || stack.is(ModItems.CARD.get());
 	}
 
 	public static Optional<DeckData> get(ItemStack stack) {

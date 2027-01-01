@@ -51,7 +51,10 @@
                 "type": "minecard:add",
                 "left": {
                   "type": "minecard:variable",
-                  "property": "minecard:advancement_counter"
+                  "value": {
+                    "type": "minecard:property",
+                    "property": "minecard:advancement_counter"
+                  }
                 },
                 "right": {
                   "type": "minecard:collected_count",
@@ -74,7 +77,10 @@
             "type": "minecard:greater_than",
             "left": {
               "type": "minecard:variable",
-              "property": "minecard:advancement_counter"
+              "value": {
+                "type": "minecard:property",
+                "property": "minecard:advancement_counter"
+              }
             },
             "right": {
               "type": "minecard:constant",

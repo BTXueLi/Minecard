@@ -25,7 +25,10 @@
               "operator": {
                 "type": "minecard:add",
                 "left": {
-                  "type": "minecard:variable"
+                  "type": "minecard:variable",
+                  "value": {
+                    "type": "minecard:max_health"
+                  }
                 },
                 "right": {
                   "type": "minecard:constant",
@@ -40,7 +43,10 @@
               "operator": {
                 "type": "minecard:add",
                 "left": {
-                  "type": "minecard:variable"
+                  "type": "minecard:variable",
+                  "value": {
+                    "type": "minecard:damage"
+                  }
                 },
                 "right": {
                   "type": "minecard:constant",

@@ -42,7 +42,10 @@
                   "type": "minecard:collected_any",
                   "index": 1,
                   "inner": {
-                    "type": "minecard:variable"
+                    "type": "minecard:variable",
+                    "value": {
+                      "type": "minecard:cost"
+                    }
                   }
                 }
               },

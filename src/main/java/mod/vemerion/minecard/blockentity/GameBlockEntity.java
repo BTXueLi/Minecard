@@ -259,6 +259,7 @@ public class GameBlockEntity extends BlockEntity {
 		state = new GameState();
 		state.setLevel(level);
 		ais.clear();
+		receivers.clear();
 		ais.put(AIPlayer.ID_1, new AIPlayer(this, AIPlayer.ID_1));
 		receivers.add(AIPlayer.ID_1);
 
@@ -287,11 +288,11 @@ public class GameBlockEntity extends BlockEntity {
 		var playerState = new PlayerState(id, deck, hand, board, new ArrayList<>(), 1, 1, true);
 		playerState.setGame(state);
 		state.getPlayerStates().add(playerState);
+		receivers.add(id);
 
-		// Notify AI that game has started
+		// Once both sides are present, open the game screen for every participant
 		if (state.getPlayerStates().size() > 1) {
-			for (var ai : ais.values()) {
-				var receiver = new Receiver.AI(ai);
+			for (var receiver : getReceivers()) {
 				receiver.receiver(createOpenGameMessage(receiver.getId()));
 				receiver.receiver(new NewTurnMessage(state.getCurrentPlayer()));
 			}

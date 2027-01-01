@@ -21,7 +21,7 @@ import net.neoforged.fml.util.ObfuscationReflectionHelper;
 
 public class DeathAnimation extends Animation {
 
-	private static final Method GET_DEATH_SOUND = ObfuscationReflectionHelper.findMethod(LivingEntity.class, "m_5592_");
+	private static final Method GET_DEATH_SOUND = ObfuscationReflectionHelper.findMethod(LivingEntity.class, "getDeathSound");
 
 	private static final int DURATION = 30;
 

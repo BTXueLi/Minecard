@@ -37,7 +37,8 @@ public abstract class CardOperator {
 
 	public static class Variable extends CardOperator {
 
-		public static final Codec<Variable> CODEC = CardVariable.CODEC.xmap(v -> new Variable(v), v -> v.getVariable());
+		public static final MapCodec<Variable> CODEC = CardVariable.CODEC.fieldOf("value")
+				.xmap(v -> new Variable(v), v -> v.getVariable());
 
 		private CardVariable variable;
 

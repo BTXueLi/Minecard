@@ -7,7 +7,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -32,15 +34,25 @@ public class GameBlock extends Block implements EntityBlock {
 		return SHAPE;
 	}
 
-	public InteractionResult use(BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer, InteractionHand pHand,
-			BlockHitResult pHit) {
-		if (!pLevel.isClientSide) {
-			pLevel.getBlockEntity(pPos, ModBlockEntities.GAME.get()).ifPresent(game -> {
-				var stack = pPlayer.getItemInHand(pHand);
-				game.open((ServerPlayer) pPlayer, stack);
-			});
+	@Override
+	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
+			Player player, InteractionHand hand, BlockHitResult hitResult) {
+		open(player, level, pos, stack);
+		return ItemInteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	@Override
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+			BlockHitResult hitResult) {
+		open(player, level, pos, ItemStack.EMPTY);
+		return InteractionResult.sidedSuccess(level.isClientSide);
+	}
+
+	private void open(Player player, Level level, BlockPos pos, ItemStack stack) {
+		if (player instanceof ServerPlayer serverPlayer) {
+			level.getBlockEntity(pos, ModBlockEntities.GAME.get())
+					.ifPresent(game -> game.open(serverPlayer, stack));
 		}
-		return InteractionResult.sidedSuccess(pLevel.isClientSide);
 	}
 
 	@Override

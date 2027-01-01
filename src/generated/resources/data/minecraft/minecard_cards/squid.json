@@ -22,7 +22,10 @@
           [
             {
               "operator": {
-                "type": "minecard:variable"
+                "type": "minecard:variable",
+                "value": {
+                  "type": "minecard:max_health"
+                }
               },
               "output": {
                 "type": "minecard:health"

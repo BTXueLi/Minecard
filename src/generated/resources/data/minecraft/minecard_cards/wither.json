@@ -70,7 +70,10 @@
                 "operator": {
                   "type": "minecard:greater_than",
                   "left": {
-                    "type": "minecard:variable"
+                    "type": "minecard:variable",
+                    "value": {
+                      "type": "minecard:cost"
+                    }
                   },
                   "right": {
                     "type": "minecard:constant",

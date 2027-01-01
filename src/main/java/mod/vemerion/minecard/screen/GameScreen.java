@@ -774,7 +774,7 @@ public class GameScreen extends Screen implements GameClient {
 		tutorial.ifPresent(t -> t.tick());
 	}
 
-	private static final Method GET_AMBIENT_SOUND = ObfuscationReflectionHelper.findMethod(Mob.class, "m_7515_");
+	private static final Method GET_AMBIENT_SOUND = ObfuscationReflectionHelper.findMethod(Mob.class, "getAmbientSound");
 
 	private void playAmbientSound(Card card) {
 		if (CardItemRenderer.getEntity(card, minecraft.level) instanceof Mob entity) {
