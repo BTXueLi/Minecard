@@ -1,34 +1,25 @@
-# Minecard
 
-This is the source code to my mod **Minecard**, which adds a trading card game to Minecraft.
+Installation information
+=======
 
-Special thanks to Sxuuz for providing textures for the mod! (These textures are also under MIT license)
+This template repository can be directly cloned to get you started with a new
+mod. Simply create a new repository cloned from this one, by following the
+instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
 
-## Data-driven cards
+Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
 
-Cards can be added/changed by using a data pack. Here follows a brief description of how to get started with this. First of all, you need to create a data pack. The Minecraft wiki does a really good job of explaining how this is done ([link](https://minecraft.fandom.com/wiki/Data_pack)).
+If at any point you are missing libraries in your IDE, or you've run into problems you can
+run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
+{this does not affect your code} and then start the process again.
 
-The cards always need to be located in a folder called 'minecard_cards', and the json file needs to be named the same as the entity you are creating it for. For example, if you want to add a card for an entity 'bob' from a mod called 'abcde', then the path should look like this:
+Mapping Names:
+============
+By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
+in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
+license. For the latest license text, refer to the mapping file itself, or the reference copy here:
+https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
 
-```
-[ROOT FOLDER OF DATA PACK]/data/abcde/minecard_cards/bob.json
-```
-
-Similar, if you want to change the vanilla zombie card, the path should be:
-
-```
-[ROOT FOLDER OF DATA PACK]/data/minecraft/minecard_cards/zombie.json
-```
-
-This is how a very simple card could look in json:
-
-```
-{
-	"entity": "minecraft:zombie",
-	"cost": 10,
-	"health": 1,
-	"damage": 20
-}
-```
-
-To gain inspiration, you could take a look at the cards already defined by the mod, located [here](https://github.com/vemerion/Minecard/tree/1.18/src/generated/resources/data/minecraft/minecard_cards).
+Additional Resources: 
+==========
+Community Documentation: https://docs.neoforged.net/  
+NeoForged Discord: https://discord.neoforged.net/

@@ -1,0 +1,13 @@
+{
+  "itemGroup.minecard": "Example Mod Tab",
+  "block.minecard.example_block": "Example Block",
+  "item.minecard.example_item": "Example Item",
+
+  "minecard.configuration.title": "Minecard Configs",
+  "minecard.configuration.section.minecard.common.toml": "Minecard Configs",
+  "minecard.configuration.section.minecard.common.toml.title": "Minecard Configs",
+  "minecard.configuration.items": "Item List",
+  "minecard.configuration.logDirtBlock": "Log Dirt Block",
+  "minecard.configuration.magicNumberIntroduction": "Magic Number Text",
+  "minecard.configuration.magicNumber": "Magic Number"
+}
