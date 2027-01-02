@@ -30,9 +30,12 @@ public abstract class Receiver {
 		public void receiver(ServerToClientMessage message) {
 			// The AI must not share card lists/objects with the server game state
 			var buffer = new FriendlyByteBuf(Unpooled.buffer());
-			message.encode(buffer);
-			message.create(buffer).handle(ai);
-			buffer.release();
+			try {
+				message.encode(buffer);
+				message.create(buffer).handle(ai);
+			} finally {
+				buffer.release();
+			}
 		}
 	}
 
@@ -50,7 +53,15 @@ public abstract class Receiver {
 
 		@Override
 		public void receiver(ServerToClientMessage message) {
-			Network.sendToPlayer(player, message);
+			// Netty serializes packets asynchronously; encode on the calling thread
+			// into a detached copy so later card mutations cannot race with encoding.
+			var buffer = new FriendlyByteBuf(Unpooled.buffer());
+			try {
+				message.encode(buffer);
+				Network.sendToPlayer(player, message.create(buffer));
+			} finally {
+				buffer.release();
+			}
 		}
 	}
 }

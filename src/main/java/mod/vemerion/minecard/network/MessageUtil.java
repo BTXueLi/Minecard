@@ -10,8 +10,10 @@ import net.minecraft.network.FriendlyByteBuf;
 public class MessageUtil {
 
 	public static void encodeCard(FriendlyByteBuf buffer, Card card) {
+		// Encode a snapshot so concurrent property changes cannot cause a CME
+		var snapshot = new Card(card).setId(card.getId());
 		var tag = new CompoundTag();
-		tag.put("value", Card.CODEC.encodeStart(NbtOps.INSTANCE, card).getOrThrow());
+		tag.put("value", Card.CODEC.encodeStart(NbtOps.INSTANCE, snapshot).getOrThrow());
 		buffer.writeNbt(tag);
 		buffer.writeInt(card.getId());
 	}
