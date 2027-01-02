@@ -24,8 +24,7 @@ public class CardType {
 					Codec.INT.fieldOf("cost").forGetter(CardType::getCost),
 					Codec.INT.fieldOf("health").forGetter(CardType::getHealth),
 					Codec.INT.fieldOf("damage").forGetter(CardType::getDamage),
-					CardProperty.CODEC_MAP.optionalFieldOf("properties", new HashMap<>())
-							.forGetter(CardType::getProperties),
+					CardProperty.FIELD_CODEC.forGetter(CardType::getProperties),
 					GameUtil.SafeOptionalCodec.defaulted("abilities", CardAbility.CODEC, NoCardAbility.NO_CARD_ABILITY)
 							.forGetter(CardType::getAbility),
 					AdditionalCardData.CODEC.optionalFieldOf("additional_data", AdditionalCardData.EMPTY)

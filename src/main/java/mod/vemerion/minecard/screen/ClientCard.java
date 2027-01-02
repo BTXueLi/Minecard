@@ -4,6 +4,8 @@ import mod.vemerion.minecard.helper.Helper;
 import net.minecraft.network.chat.Component;
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import java.util.HashMap;
+
 import mod.vemerion.minecard.game.Card;
 import mod.vemerion.minecard.renderer.CardItemRenderer;
 import net.minecraft.client.renderer.LightTexture;
@@ -36,7 +38,8 @@ public class ClientCard extends Card {
 
 	public ClientCard(Card card, Vec2 position, GameScreen screen) {
 		super(card.getType(), card.getCost(), card.getOriginalCost(), card.getHealth(), card.getMaxHealth(),
-				card.getOriginalHealth(), card.getDamage(), card.getOriginalDamage(), card.getProperties(),
+				card.getOriginalHealth(), card.getDamage(), card.getOriginalDamage(),
+				new HashMap<>(card.getProperties()),
 				card.getAbility(), card.getAdditionalData());
 		this.setId(card.getId());
 		this.position = position;

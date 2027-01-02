@@ -1,8 +1,11 @@
 package mod.vemerion.minecard.game;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import mod.vemerion.minecard.Main;
@@ -39,6 +42,11 @@ public class CardProperty {
 
 	public static final Codec<Map<ResourceLocation, Integer>> CODEC_MAP = GameUtil
 			.toMutable(Codec.unboundedMap(ResourceLocation.CODEC, Codec.INT));
+
+	/** Each decoded card gets its own mutable map when the field is absent. */
+	public static final MapCodec<Map<ResourceLocation, Integer>> FIELD_CODEC = CODEC_MAP.optionalFieldOf("properties")
+			.xmap(optional -> optional.orElseGet(HashMap::new),
+					map -> map.isEmpty() ? Optional.empty() : Optional.of(map));
 
 	private ItemStack item;
 	private CardAbility ability;

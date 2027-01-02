@@ -28,8 +28,7 @@ public class Card {
 							Codec.INT.fieldOf("original_health").forGetter(Card::getOriginalHealth),
 							Codec.INT.fieldOf("damage").forGetter(Card::getDamage),
 							Codec.INT.fieldOf("original_damage").forGetter(Card::getOriginalDamage),
-							CardProperty.CODEC_MAP.optionalFieldOf("properties", new HashMap<>())
-									.forGetter(Card::getProperties),
+							CardProperty.FIELD_CODEC.forGetter(Card::getProperties),
 							CardAbility.CODEC.optionalFieldOf("abilities", NoCardAbility.NO_CARD_ABILITY)
 									.forGetter(Card::getAbility),
 							AdditionalCardData.CODEC.optionalFieldOf("additional_data", AdditionalCardData.EMPTY)
@@ -216,7 +215,7 @@ public class Card {
 		this.originalHealth = received.originalHealth;
 		this.damage = received.getDamage();
 		this.originalDamage = received.originalDamage;
-		this.properties = received.getProperties();
+		this.properties = new HashMap<>(received.getProperties());
 		this.additionalData = received.getAdditionalData();
 		this.ability = received.getAbility();
 	}
