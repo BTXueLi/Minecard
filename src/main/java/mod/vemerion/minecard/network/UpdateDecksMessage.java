@@ -22,6 +22,11 @@ public class UpdateDecksMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private Map<UUID, Integer> sizes;
 
 	public UpdateDecksMessage(Map<UUID, Integer> sizes) {

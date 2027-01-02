@@ -22,6 +22,11 @@ public class PlaceCardMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID id;
 	private Card card;
 	private int leftId;

@@ -20,6 +20,11 @@ public class GameOverMessage extends ServerToClientMessage {
 	}
 
 	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
+	@Override
 	public void encode(final FriendlyByteBuf buffer) {
 	}
 

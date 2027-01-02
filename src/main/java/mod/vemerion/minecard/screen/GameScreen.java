@@ -269,6 +269,15 @@ public class GameScreen extends Screen implements GameClient {
 	public void placeCard(UUID id, Card card, int leftId) {
 		var playerState = state.get(id);
 
+		// A full state sync may already contain this card; never render it twice
+		var existing = withId(playerState.board, card.getId());
+		if (existing != null) {
+			existing.copy(card);
+			playerState.hand.removeIf(c -> c.getId() == card.getId());
+			resetPositions(playerState);
+			return;
+		}
+
 		if (!card.isSpell()) {
 			var fromHand = withId(playerState.hand, card.getId());
 			var pos = fromHand == null ? new Vec2((width - CARD_WIDTH) / 2, (height - CARD_HEIGHT) / 2)

@@ -21,6 +21,11 @@ public class AnimationMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private int originId;
 	private List<Integer> targets;
 	private ResourceLocation animation;

@@ -30,6 +30,11 @@ public class OpenGameMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	List<MessagePlayerState> state;
 	int tutorialStep;
 	List<HistoryEntry> history;

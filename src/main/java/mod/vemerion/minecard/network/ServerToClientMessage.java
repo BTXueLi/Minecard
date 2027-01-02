@@ -11,6 +11,9 @@ public abstract class ServerToClientMessage implements CustomPacketPayload {
 
 	public abstract void handle(GameClient client);
 
+	/** Creates a detached copy of the message from its serialized form. */
+	public abstract ServerToClientMessage create(FriendlyByteBuf buffer);
+
 	public void handle(final IPayloadContext context) {
 		context.enqueueWork(() -> {
 			var mc = Minecraft.getInstance();

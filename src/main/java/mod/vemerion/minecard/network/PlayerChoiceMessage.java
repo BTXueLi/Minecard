@@ -23,6 +23,11 @@ public class PlayerChoiceMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private CardAbility ability;
 	private List<Card> cards;
 	private boolean targeting;

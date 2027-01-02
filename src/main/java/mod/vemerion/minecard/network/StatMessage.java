@@ -20,6 +20,11 @@ public class StatMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private PlayerStats.Key key;
 	private int value;
 	private String name;

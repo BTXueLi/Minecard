@@ -21,6 +21,11 @@ public class CombatMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID attackerId;
 	private int attackerCardId;
 	private UUID targetId;

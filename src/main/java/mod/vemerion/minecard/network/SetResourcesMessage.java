@@ -21,6 +21,11 @@ public class SetResourcesMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID id;
 	private int resources;
 	private int maxResources;

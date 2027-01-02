@@ -22,6 +22,11 @@ public class UpdateCardsMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private List<Card> cards;
 
 	public UpdateCardsMessage(List<Card> cards) {

@@ -21,6 +21,11 @@ public class NewTurnMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID current;
 
 	public NewTurnMessage(UUID current) {

@@ -2,8 +2,10 @@ package mod.vemerion.minecard.game;
 
 import java.util.UUID;
 
+import io.netty.buffer.Unpooled;
 import mod.vemerion.minecard.network.Network;
 import mod.vemerion.minecard.network.ServerToClientMessage;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 
 public abstract class Receiver {
@@ -26,7 +28,11 @@ public abstract class Receiver {
 
 		@Override
 		public void receiver(ServerToClientMessage message) {
-			message.handle(ai);
+			// The AI must not share card lists/objects with the server game state
+			var buffer = new FriendlyByteBuf(Unpooled.buffer());
+			message.encode(buffer);
+			message.create(buffer).handle(ai);
+			buffer.release();
 		}
 	}
 

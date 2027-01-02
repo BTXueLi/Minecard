@@ -23,6 +23,11 @@ public class SetPropertiesMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID id;
 	private int cardId;
 	private Map<ResourceLocation, Integer> properties;

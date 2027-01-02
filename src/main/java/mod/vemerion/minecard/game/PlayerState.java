@@ -269,14 +269,21 @@ public class PlayerState {
 	}
 
 	public MessagePlayerState toMessage(boolean hide) {
-		List<Card> hand = this.hand;
-		if (hide) {
-			hand = new ArrayList<>();
-			for (var card : this.hand) {
-				hand.add(Cards.EMPTY_CARD_TYPE.create().setId(card.getId()));
-			}
+		// Send a detached snapshot, not the live game state lists
+		Set<Integer> ids = new HashSet<>();
+		List<Card> hand = new ArrayList<>();
+		for (var card : this.hand) {
+			if (!ids.add(card.getId()))
+				continue;
+			hand.add(hide ? Cards.EMPTY_CARD_TYPE.create().setId(card.getId()) : new Card(card));
 		}
-		return new MessagePlayerState(id, deck.size(), hand, board, resources, maxResources, mulligan);
+		ids.clear();
+		List<Card> boardSnapshot = new ArrayList<>();
+		for (var card : board) {
+			if (ids.add(card.getId()))
+				boardSnapshot.add(new Card(card));
+		}
+		return new MessagePlayerState(id, deck.size(), hand, boardSnapshot, resources, maxResources, mulligan);
 	}
 
 	public boolean isGameOver() {

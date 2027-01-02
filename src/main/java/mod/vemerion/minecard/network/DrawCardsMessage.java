@@ -23,6 +23,11 @@ public class DrawCardsMessage extends ServerToClientMessage {
 		return TYPE;
 	}
 
+	@Override
+	public ServerToClientMessage create(FriendlyByteBuf buffer) {
+		return decode(buffer);
+	}
+
 	private UUID id;
 	private List<Card> cards;
 	private boolean shrinkDeck;
